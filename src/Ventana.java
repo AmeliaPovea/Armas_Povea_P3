@@ -46,13 +46,16 @@ public class Ventana {
             @Override
             public void actionPerformed(ActionEvent e) {
                 List<Producto> productos = inventario.obtenerLista();
-                int valor = inventario.buscarPorID((Integer) spinnerID.getValue());
-                if(valor == -1){
+                int buscar = (Integer) spinnerID.getValue();
+
+                Producto p =  inventario.buscarPorID(buscar);
+
+                if(p == null){
                     JOptionPane.showMessageDialog(null, "No se encontró el producto");
                 }
-                txtCantidad.setText(String.valueOf(productos.get(valor).getCantidad()));
-                txtCategoria.setText(productos.get(valor).getCategoria());
-                txtNombre.setText(productos.get(valor).getNombre());
+                txtCantidad.setText(String.valueOf(p.getCantidad()));
+                txtCategoria.setText(p.getCategoria());
+                txtNombre.setText(p.getNombre());
 
             }
         });
@@ -78,6 +81,21 @@ public class Ventana {
                 Producto p = inventario.buscarPorStock();
                 JOptionPane.showMessageDialog(null, "El producto con mayor stock es" + p.toString());
 
+            }
+        });
+        btnEditarProducto.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String nombre = txtNombre.getText();
+                String categoria = txtCategoria.getText();
+                int cantdad = Integer.parseInt(txtCantidad.getText());
+                int buscar = (Integer) spinnerID.getValue();
+
+                Producto p = inventario.buscarPorID(buscar);
+                p.setCantidad(cantdad);
+                p.setCategoria(categoria);
+                p.setNombre(nombre);
+                llenarJlist();
             }
         });
     }
