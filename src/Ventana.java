@@ -95,6 +95,8 @@ public class Ventana {
                 p.setCantidad(cantdad);
                 p.setCategoria(categoria);
                 p.setNombre(nombre);
+
+                JOptionPane.showMessageDialog(null, "Guardado exitosamente");
                 llenarJlist();
             }
         });

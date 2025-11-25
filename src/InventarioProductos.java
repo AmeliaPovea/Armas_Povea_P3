@@ -79,29 +79,24 @@ public class InventarioProductos {
     }
 
     public Producto buscarPorID(int id){
-//        ordenarListaID();
-//        int inf =0;
-//        int sup = productos.size();
-//        int centro;
-//
-//        while (inf <= sup){
-//            centro = (inf+sup)/2;
-//            if (productos.get(centro).getId() == id){
-//
-//                return  productos.get(centro);
-//            }else if (productos.get(centro).getId()<productos.get(sup).getId()){
-//                sup = centro - 1;
-//            }else {
-//                inf = centro + 1;
-//            }
-//        }
-//        return null;
-        for(Producto p: productos){
-            if(p.getId() == id){
-                return p;
+        ordenarListaID();
+        int inf =0;
+        int sup = productos.size() - 1;
+        int centro;
+
+        while (inf <= sup){
+            centro = (inf+sup)/2;
+            if (productos.get(centro).getId() == id){
+
+                return  productos.get(centro);
+            }else if (productos.get(centro).getId()<productos.get(sup).getId()){
+                sup = centro - 1;
+            }else {
+                inf = centro + 1;
             }
         }
         return null;
+
     }
 
 
